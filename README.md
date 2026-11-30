@@ -440,33 +440,31 @@ A busca usa uma **consulta derivada** do Spring Data: `findByClienteIdOrderByDat
 | #46 | Recuperar o acesso sem e-mail: redefinir senha em Acessos, primeiro acesso pela tela, `redefinir-senha-dono.cmd` | RNF01 |
 | #49 | Deploy na nuvem: `Dockerfile` e `render.yaml` (Render, plano grátis) | — |
 | #51 | Manual do usuário em PDF com prints de todas as telas (`docs/`) | — |
+| #28 | Vários serviços na mesma visita, começando pelo profissional (fluxo pedido pelo dono, feito nas telas do #19) | RF03 |
 
 ## O que vamos fazer
 
-### Sprint 1 (27/10 a 02/11) ✅
-- [x] **#11** Duração do serviço em minutos (RF02)
-- [x] **#12** Bloquear conflito de horário do profissional (RF03)
-- [x] **#13** Tratamento de erros com `@RestControllerAdvice`
+Quadro atualizado em 30/11/2026: https://github.com/users/leotricano/projects/1
 
-### Sprint 2 (03/11 a 09/11)
-- [x] **#14** Cancelar e remarcar agendamento (RF08)
-- [x] **#15** Consultar agenda por dia, semana e profissional (RF04)
-- [x] **#16** Histórico de atendimentos do cliente (RF06)
-- [ ] **#28** Vários serviços por agendamento, começando pelo profissional (RF03 alterado)
-- [ ] **#29** Especialidade com pacote de serviços padrão (RF09)
+### Sprints 1 a 4 (27/10 a 30/11) ✅
+- [x] **#11, #12, #13** Duração do serviço, conflito de horário e tratamento de erros
+- [x] **#14, #15, #16** Cancelar e remarcar, agenda por período e histórico do cliente
+- [x] **#17, #18** Relatório de faturamento e autenticação com perfis
+- [x] **#19, #20, #21** Telas em React: agenda, clientes, serviços, pagamento e relatório
+- [x] **#28** Vários serviços por agendamento, começando pelo profissional (RF03 alterado)
 
-### Sprint 3 (10/11 a 16/11)
-- [x] **#17** Relatório de faturamento por período e profissional (RF07)
-- [x] **#18** Autenticação e perfis: administrador e profissional (RNF01)
-- [ ] **#30** Exportar relatório para Excel (RF10)
+### Tarefa 5 (até 06/12)
+- [x] **#49** Deploy na nuvem (Render)
+- [x] **#51** Manual do usuário
+- [ ] **#54** Entrega à comunidade e Relatório Final de Extensão
 
-### Sprint 4 (17/11 a 30/11)
-- [x] **#19** Frontend: configuração do React, login e agenda
-- [x] **#20** Frontend: clientes e serviços
-- [x] **#21** Frontend: pagamento e relatório
+### Próximos passos (depois da avaliação)
+- [ ] **#55** Passar o sistema para o salão: banco permanente (o grátis expira por volta de 30/12), apagar os dados fictícios, logins reais e treinamento
+- [ ] **#56** Avisar atendimentos por e-mail (pedido do dono na Tarefa 5)
+- [ ] **#24** Lembretes e contato com as clientes pelo WhatsApp (pedido do dono na Tarefa 5)
 
 ### Backlog
-Comissões (#22), agendamento online pelo cliente (#23), lembretes por WhatsApp (#24), IA para prever faltas (#25), Docker e deploy (#27).
+Separar o horário de cada profissional na mesma visita (#57), especialidade com pacote de serviços (#29), exportar o relatório em .xlsx (#30, hoje sai em CSV que o Excel abre), comissões (#22), agendamento online pelo cliente (#23), IA para prever faltas (#25).
 
 ---
 
