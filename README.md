@@ -148,6 +148,23 @@ O sistema roda num computador do salão, e os outros aparelhos (celular, tablet,
 
 **Backup:** os dados ficam só no PostgreSQL desse computador. Faça cópia do banco com frequência, por exemplo com `pg_dump -U postgres sistemasalao > backup.sql` num pendrive ou na nuvem.
 
+## Publicar na nuvem (#49)
+
+Além do computador do salão, o sistema pode ficar na internet, com um endereço `https://` que abre de qualquer lugar. O repositório já traz tudo para o [Render](https://render.com), no plano grátis:
+
+- `Dockerfile`: gera as telas (React) e o `.jar` e monta uma imagem só com o Java 21;
+- `render.yaml`: cria o sistema e um banco PostgreSQL e liga um no outro (variáveis `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`). O `JWT_SECRET` é sorteado pelo próprio Render.
+
+**Para publicar, uma vez:**
+1. Crie uma conta no Render entrando com o GitHub.
+2. Clique em **New → Blueprint** e escolha este repositório. O Render lê o `render.yaml`.
+3. Ele pede `ADMIN_LOGIN` e `ADMIN_SENHA`: é a conta do dono. Na nuvem a tela "Criar a conta do dono" não funciona, porque só aceita pedidos do próprio computador do sistema.
+4. Clique em **Apply**. O primeiro deploy demora alguns minutos. O endereço aparece no topo da página do serviço (`https://sistemasalao-xxxx.onrender.com`).
+
+Depois disso, cada merge na `master` publica a versão nova sozinho.
+
+**Limites do plano grátis:** o sistema "dorme" depois de 15 minutos sem uso, e o primeiro acesso seguinte leva cerca de 1 minuto para acordar. O banco grátis do Render expira em 30 dias; para uso contínuo, passe para um plano pago ou para um banco grátis permanente (ex.: Neon) trocando as variáveis `DB_*`.
+
 ---
 
 ## Estrutura do código
@@ -419,6 +436,7 @@ A busca usa uma **consulta derivada** do Spring Data: `findByClienteIdOrderByDat
 | #42 | Esqueci minha senha: código de 6 dígitos por e-mail | RNF01 |
 | #43 | Manter conectado por 30 dias e atalho na tela inicial do celular | — |
 | #46 | Recuperar o acesso sem e-mail: redefinir senha em Acessos, primeiro acesso pela tela, `redefinir-senha-dono.cmd` | RNF01 |
+| #49 | Deploy na nuvem: `Dockerfile` e `render.yaml` (Render, plano grátis) | — |
 
 ## O que vamos fazer
 
