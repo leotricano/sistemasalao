@@ -1,0 +1,48 @@
+# Blueprint do Render (#49): cria o sistema e o banco PostgreSQL de uma vez, no plano grátis.
+# No Render: New > Blueprint > escolher este repositório. Ele pergunta só ADMIN_LOGIN e ADMIN_SENHA.
+services:
+  - type: web
+    name: sistemasalao
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: sistemasalao-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: sistemasalao-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: sistemasalao-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: sistemasalao-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: sistemasalao-db
+          property: password
+      # Frase que assina os logins: o Render sorteia uma e guarda
+      - key: JWT_SECRET
+        generateValue: true
+      # Conta do dono criada no primeiro start. Na nuvem a tela "Criar a conta do dono" não funciona
+      # (ela só aceita pedidos do próprio computador), então a conta vem daqui.
+      - key: ADMIN_LOGIN
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false
+      - key: MOSTRAR_SQL
+        value: "false"
+
+databases:
+  - name: sistemasalao-db
+    plan: free
+    region: virginia
+    databaseName: sistemasalao
+    user: sistemasalao
