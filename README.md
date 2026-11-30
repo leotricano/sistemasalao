@@ -150,6 +150,8 @@ O sistema roda num computador do salão, e os outros aparelhos (celular, tablet,
 
 ## Publicar na nuvem (#49)
 
+**Sistema em produção:** https://sistemasalao-5pa7.onrender.com · **Manual do usuário:** [docs/Manual-do-Usuario.pdf](docs/Manual-do-Usuario.pdf) (#51)
+
 Além do computador do salão, o sistema pode ficar na internet, com um endereço `https://` que abre de qualquer lugar. O repositório já traz tudo para o [Render](https://render.com), no plano grátis:
 
 - `Dockerfile`: gera as telas (React) e o `.jar` e monta uma imagem só com o Java 21;
@@ -437,6 +439,7 @@ A busca usa uma **consulta derivada** do Spring Data: `findByClienteIdOrderByDat
 | #43 | Manter conectado por 30 dias e atalho na tela inicial do celular | — |
 | #46 | Recuperar o acesso sem e-mail: redefinir senha em Acessos, primeiro acesso pela tela, `redefinir-senha-dono.cmd` | RNF01 |
 | #49 | Deploy na nuvem: `Dockerfile` e `render.yaml` (Render, plano grátis) | — |
+| #51 | Manual do usuário em PDF com prints de todas as telas (`docs/`) | — |
 
 ## O que vamos fazer
 
