@@ -23,7 +23,12 @@ RUN mvn -q package -DskipTests
 FROM eclipse-temurin:21.0.5_11-jre-alpine
 WORKDIR /app
 COPY --from=jar /app/target/sistemasalao-0.0.1-SNAPSHOT.jar sistema.jar
-# O plano grátis tem 512 MB: o Java usa no máximo 75% disso
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75"
+# O plano grátis tem 512 MB e um processador fraco (#59):
+# - MaxRAMPercentage=60: os dados do Java ficam em ~300 MB, sobrando espaço para o resto da JVM
+#   (com 75% o total passava de 512 MB e o Render reiniciava o servidor)
+# - UseSerialGC: o coletor de lixo mais leve, feito para máquinas com 1 processador
+# - TieredStopAtLevel=1: compila só o básico, o sistema liga bem mais rápido
+# - Xss512k e ReservedCodeCacheSize=64m: menos memória por thread e para o código compilado
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -Xss512k -XX:ReservedCodeCacheSize=64m"
 EXPOSE 8080
 CMD ["java", "-jar", "sistema.jar"]
